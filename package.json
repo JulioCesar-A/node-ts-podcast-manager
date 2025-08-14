@@ -1,0 +1,22 @@
+{
+  "name": "projeto-podcast-manager",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "exec:dev": "tsx --env-file=.env",
+    "exec:watch": "",
+    "dist": "tsup src",
+    "exec:dist": ""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}
