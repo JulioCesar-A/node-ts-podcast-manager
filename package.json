@@ -2,17 +2,20 @@
   "name": "projeto-podcast-manager",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
+  "directories": {
+    "doc": "docs"
+  },
   "scripts": {
-    "exec:dev": "tsx --env-file=.env",
-    "exec:watch": "",
+    "exec:dev": "tsx --env-file-if-exists=.env src/server.ts",
+    "exec:watch": "tsx watch --env-file-if-exists=.env src/server.ts",
     "dist": "tsup src",
-    "exec:dist": ""
+    "exec:dist": "npm run dist && --env-file-if-exists=.env dist/server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@types/node": "^24.2.1",
     "tsup": "^8.5.0",
