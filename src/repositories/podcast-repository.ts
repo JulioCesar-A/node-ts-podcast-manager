@@ -26,7 +26,7 @@ export const insertPodcastViaWriting = async (
     videoId : string,
     cover : string
 ) : Promise<PodcastModelResponse> => {
-    let podcastDB : PodcastModelResponse[] = await getDatabase();
+    let podcastDB : PodcastModelResponse[] = await getAllPodcasts();
     const newPodcast : PodcastModelResponse = {
         videoId: videoId,
         cover: cover,
@@ -52,3 +52,32 @@ export const insertPodcastViaWriting = async (
 export const getAllPodcasts = async () : Promise<PodcastModelResponse[]> => {
     return await getDatabase();
 };
+
+export const deletePodcastByVideoId = async (
+    videoId : string
+) : Promise<string> => {
+    let podcastDB = await getAllPodcasts();
+
+    // Encontra o índice do podcast pelo identificador do vídeo (videoId)
+    const indexToDelete : number = podcastDB.findIndex(
+        (value : PodcastModelResponse) => {
+            value.videoId === videoId;
+        });
+
+    if (indexToDelete == -1) {
+        return "Error: Podcast not found";
+    }
+
+    // Deleta o podcast pelo índice
+    podcastDB.splice(indexToDelete, 1);
+
+    try {
+        // Sobrescreve o arquivo podcasts.json
+        await fs.writeFile(JSONPath, JSON.stringify(podcastDB, null, 2), 'utf8');
+        console.log('Successful File Overwriting: Delete');        
+    } catch (error) {
+        console.error('Error overwriting file:' , error);
+    }
+    
+    return "Podcast has been successfully deleted";
+} 
