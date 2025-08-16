@@ -8,7 +8,7 @@ const JSONPath : string = path.join(__dirname, 'podcasts.json');
 
 console.log('Caminho para banco de dados JSON: ', JSONPath);
 
-// Função para listar os dados do banco
+// Função para buscar o banco de dados
 async function getDatabase () : Promise<PodcastModelResponse[]> {
     let dataAsArray : PodcastModelResponse[] = [];
     try {
@@ -47,4 +47,8 @@ export const insertPodcastViaWriting = async (
         console.error('Error overwriting file:' , error);
     }
     return podcastDB[podcastDB.length-1];
+};
+
+export const getAllPodcasts = async () : Promise<PodcastModelResponse[]> => {
+    return await getDatabase();
 };
