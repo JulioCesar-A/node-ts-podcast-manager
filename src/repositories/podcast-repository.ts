@@ -61,6 +61,22 @@ export const getAllPodcasts = async () : Promise<PodcastModelResponse[]> => {
     return await getDatabase();
 };
 
+export const getPodcastsByPodcastName = async (
+    podcastName : string
+) : Promise<PodcastModelResponse[] | string> => {
+    let podcastDB = await getAllPodcasts();
+
+    console.log(`Searching for podcast: ${podcastName}`);
+    const foundPodcast : PodcastModelResponse[] = podcastDB.filter((podcast : PodcastModelResponse) => podcast.podcastName === podcastName);
+
+    if (foundPodcast.length === 0) {
+        return "Error: Podcasts not found";
+    }
+
+    console.log(`Returning ${foundPodcast.length} entries...`);
+    return foundPodcast;
+}
+
 export const deletePodcastByVideoId = async (
     videoId : string
 ) : Promise<string> => {
