@@ -11,7 +11,7 @@ export const listEpisodesService = async () : Promise<PodcastTransferModel> => {
     const data = await getAllPodcasts();
 
     response = {
-        statusCode : data.length > 0 ? StatusCode.OK : StatusCode.NoContent,
+        statusCode : data.length !== 0 ? StatusCode.OK : StatusCode.NoContent,
         body :data
     };
 
