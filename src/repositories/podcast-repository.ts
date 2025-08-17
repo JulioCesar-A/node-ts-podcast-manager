@@ -93,7 +93,6 @@ export const deletePodcastByVideoId = async (
         console.log('Successful File Overwriting: DELETE');        
     } catch (error) {
         console.error('Error overwriting file:' , error);
-        return String(error);
     }
     
     return "Podcast has been successfully deleted";
