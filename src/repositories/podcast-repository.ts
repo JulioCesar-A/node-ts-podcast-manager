@@ -1,6 +1,5 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { METHODS } from 'node:http';
 import { PodcastModelResponse, PodcastModel } from '../models/podcast-model';
 
 // Caminho para o banco de dados .json
@@ -10,7 +9,7 @@ const JSONPath : string = path.join(__dirname, 'podcasts.json');
 console.log('Caminho para banco de dados JSON: ', JSONPath);
 
 // Função para buscar o banco de dados
-async function getDatabase () : Promise<PodcastModelResponse[]> {
+async function getDatabase() : Promise<PodcastModelResponse[]> {
     let dataAsArray : PodcastModelResponse[] = [];
     try {
         console.log("Getting podcast database...")
