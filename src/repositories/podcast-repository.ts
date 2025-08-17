@@ -13,10 +13,17 @@ console.log('Caminho para banco de dados JSON: ', JSONPath);
 async function getDatabase () : Promise<PodcastModelResponse[]> {
     let dataAsArray : PodcastModelResponse[] = [];
     try {
+        console.log("Getting podcast database...")
         const data : string = await fs.readFile(JSONPath, 'utf8');
-        dataAsArray = JSON.parse(data);
+        if (data) {
+            console.log("Database found! Getting data...");
+            dataAsArray = JSON.parse(data);
+        } else {
+            console.log("Data not found! Returning empty database...")
+        }
     } catch (error) {
         console.error('Error reading file: ', error);
+        console.log("Returning empty database...")
     }
     return dataAsArray;
 }
@@ -60,10 +67,7 @@ export const deletePodcastByVideoId = async (
     let podcastDB = await getAllPodcasts();
 
     // Encontra o índice do podcast pelo identificador do vídeo (videoId)
-    const indexToDelete : number = podcastDB.findIndex(
-        (value : PodcastModelResponse) => {
-            value.videoId === videoId;
-        });
+    const indexToDelete : number = podcastDB.findIndex((value : PodcastModelResponse) => value.videoId === videoId);
 
     if (indexToDelete == -1) {
         return "Error: Podcast not found";
