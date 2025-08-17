@@ -1,5 +1,6 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { METHODS } from 'node:http';
 import { PodcastModelResponse, PodcastModel } from '../models/podcast-model';
 
 // Caminho para o banco de dados .json
@@ -42,7 +43,7 @@ export const insertPodcastViaWriting = async (
     try {
         // Sobrescreve o arquivo podcasts.json
         await fs.writeFile(JSONPath, JSON.stringify(podcastDB, null, 2), 'utf8');
-        console.log('Successful File Overwriting');        
+        console.log('Successful File Overwriting: POST');        
     } catch (error) {
         console.error('Error overwriting file:' , error);
     }
@@ -74,10 +75,41 @@ export const deletePodcastByVideoId = async (
     try {
         // Sobrescreve o arquivo podcasts.json
         await fs.writeFile(JSONPath, JSON.stringify(podcastDB, null, 2), 'utf8');
-        console.log('Successful File Overwriting: Delete');        
+        console.log('Successful File Overwriting: DELETE');        
     } catch (error) {
         console.error('Error overwriting file:' , error);
+        return String(error);
     }
     
     return "Podcast has been successfully deleted";
 } 
+
+export const patchStoppedAtByVideoId = async (
+    videoId : string,
+    stoppedAt : string
+) : Promise<PodcastModelResponse | string> => {
+    let podcastDB = await getAllPodcasts();
+
+    
+    console.log("Searching for podcast videoId:", videoId);
+    
+    const indexToPatch = podcastDB.findIndex((podcast : PodcastModelResponse) => podcast.videoId == videoId);
+
+    if (indexToPatch === -1) {
+        return "Error: Podcast not found";
+    };
+
+    console.log("Podcast found successfully!");
+
+    podcastDB[indexToPatch].stoppedAt = stoppedAt;
+
+    try {
+        
+        await fs.writeFile(JSONPath, JSON.stringify(podcastDB, null, 2), 'utf8');
+        console.log('Successful File Overwriting: PATCH');
+    } catch (error) {
+        console.error('Error overwriting file:' , error);        
+    }
+
+    return podcastDB[indexToPatch];
+};
