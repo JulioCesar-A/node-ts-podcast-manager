@@ -68,7 +68,7 @@ export const getPodcastsByPodcastName = async (
     console.log(`Searching for podcast: ${podcastName}`);
     const foundPodcast : PodcastModelResponse[] = podcastDB.filter((podcast : PodcastModelResponse) => podcast.podcastName === podcastName);
 
-    console.log(`Returning ${foundPodcast.length} entries...`);
+    console.log(`Returned entries: ${foundPodcast.length}`);
     return foundPodcast;
 }
 
