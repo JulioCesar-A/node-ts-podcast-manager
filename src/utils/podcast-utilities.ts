@@ -1,9 +1,5 @@
 import * as utils from 'node:util';
 
-// Objetivos: 
-// 2 - Criar função que retire o videoId do link informado no objeto PodcastModel
-// 3 - Criar função que pegue o videoId retirado e o coloque no link de cover 
-
 export const formatLink = async (link : string) : Promise<string> => {
     const baseUrlPath = "https://www.youtube.com/watch?v=";
     let linkFormatted : string = '';
@@ -35,8 +31,15 @@ export const formatLink = async (link : string) : Promise<string> => {
 }
 
 export const getVideoId = async (link: string) : Promise<string> => {
-    let linkFormatted = await formatLink(link);
-    const videoIdFormatted : string = linkFormatted.split("?v=")[1];
+    const videoIdFormatted : string = link.split("?v=")[1];
 
     return videoIdFormatted;
+}
+
+export const getCover = async (videoId : string) : Promise<string> => {
+    const coverBase : string = "https://i.ytimg.com/vi/%s/maxresdefault.jpg";
+
+    const coverFormat = utils.format(coverBase, videoId);
+
+    return coverFormat;
 }
