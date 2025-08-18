@@ -1,7 +1,6 @@
 import * as utils from 'node:util';
 
 // Objetivos: 
-// 1 - Criar função que verifique a estrutura do link e faça a devida limpeza (retirar query params)
 // 2 - Criar função que retire o videoId do link informado no objeto PodcastModel
 // 3 - Criar função que pegue o videoId retirado e o coloque no link de cover 
 
@@ -33,4 +32,11 @@ export const formatLink = async (link : string) : Promise<string> => {
     linkFormatted = link;
     console.log("Formatted link:", linkFormatted);
     return linkFormatted;
+}
+
+export const getVideoId = async (link: string) : Promise<string> => {
+    let linkFormatted = await formatLink(link);
+    const videoIdFormatted : string = linkFormatted.split("?v=")[1];
+
+    return videoIdFormatted;
 }
