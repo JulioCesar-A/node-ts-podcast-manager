@@ -107,7 +107,7 @@ export const patchStoppedAtByVideoId = async (
     
     console.log("Searching for podcast videoId:", videoId);
     
-    const indexToPatch = podcastDB.findIndex((podcast : PodcastModelResponse) => podcast.videoId == videoId);
+    const indexToPatch = podcastDB.findIndex((podcast : PodcastModelResponse) => podcast.videoId === videoId);
 
     if (indexToPatch === -1) {
         return "Error: Podcast not found";

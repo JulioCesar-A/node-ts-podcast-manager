@@ -4,7 +4,7 @@ import { StatusCode } from "../utils/status-code";
 import { PodcastModel } from "../models/podcast-model";
 import { getCover, getVideoId } from "../utils/podcast-utilities";
 
-export const insertPodcastWriting = async (
+export const insertPodcastService = async (
     podcast? : PodcastModel
 ) : Promise<PodcastTransferModel> => {
     let response : PodcastTransferModel = {
@@ -26,7 +26,7 @@ export const insertPodcastWriting = async (
     const data = await insertPodcastViaWriting(podcast, videoId, cover);
 
     response = {
-        statusCode : StatusCode.OK,
+        statusCode : StatusCode.Created,
         body : data
     };
 
