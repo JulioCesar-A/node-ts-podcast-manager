@@ -17,9 +17,7 @@ export const deletePodcastService = async (
         }
         return response;
     }
-
-    const queryString = videoId.split("?p=")[1] || '';
-    const data = await deletePodcastByVideoId(queryString);
+    const data = await deletePodcastByVideoId(videoId);
 
     response = {
         statusCode : data.endsWith("not found") ? StatusCode.NotFound : StatusCode.NoContent,
