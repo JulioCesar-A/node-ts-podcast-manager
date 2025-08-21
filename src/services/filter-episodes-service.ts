@@ -18,8 +18,7 @@ export const filterEpisodesService = async (
         return response;
     }
 
-    const queryString = podcastName.split("?p=")[1]
-    const data = await getPodcastsByPodcastName(queryString);
+    const data = await getPodcastsByPodcastName(podcastName.replace("%20", " "));
     
     response = {
         statusCode: data.length !== 0? StatusCode.OK : StatusCode.NoContent,

@@ -2,7 +2,7 @@ import { insertPodcastViaWriting } from "../repositories/podcast-repository";
 import { PodcastTransferModel } from "../models/podcast-transfer-model";
 import { StatusCode } from "../utils/status-code";
 import { PodcastModel } from "../models/podcast-model";
-import { getCover, getVideoId } from "../utils/podcast-utilities";
+import { getCover, getVideoIdFromLink } from "../utils/podcast-utilities";
 
 export const insertPodcastService = async (
     podcast? : PodcastModel
@@ -20,7 +20,7 @@ export const insertPodcastService = async (
         return response;
     };
 
-    const videoId = await getVideoId(podcast.link);
+    const videoId = await getVideoIdFromLink(podcast.link);
     const cover = await getCover(videoId);
 
     const data = await insertPodcastViaWriting(podcast, videoId, cover);

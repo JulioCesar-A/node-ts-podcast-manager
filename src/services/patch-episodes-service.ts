@@ -2,6 +2,7 @@ import { StatusCode } from "../utils/status-code";
 import { PodcastTransferModel } from "../models/podcast-transfer-model";
 import { patchStoppedAtByVideoId } from "../repositories/podcast-repository";
 import { PodcastModelResponse } from "../models/podcast-model";
+import { getVideoIdFromPath } from "../utils/podcast-utilities";
 
 export const patchEpisodesService = async (
     videoId? : string,
@@ -24,8 +25,10 @@ export const patchEpisodesService = async (
         stoppedAt = "00:00";
     }
 
-    const data : string | PodcastModelResponse = await patchStoppedAtByVideoId(videoId, stoppedAt);
+    const videoIdFormat = await getVideoIdFromPath(videoId);
 
+    const data : string | PodcastModelResponse = await patchStoppedAtByVideoId(videoIdFormat, stoppedAt);
+    
     if (typeof data === 'string'){
         response = {
             statusCode : StatusCode.NotFound,
