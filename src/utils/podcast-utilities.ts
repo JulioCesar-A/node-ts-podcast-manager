@@ -41,12 +41,6 @@ export const getVideoIdFromLink = async (url: string) : Promise<string> => {
     return videoIdFormatted;
 }
 
-export const getPodcastName = async (link: string) : Promise<string> => {
-    const podcastNameFormatted : string = link.split("?podcastName=")[1];
-
-    return podcastNameFormatted;
-}
-
 export const getCover = async (videoId : string) : Promise<string> => {
     const coverBase : string = "https://i.ytimg.com/vi/%s/maxresdefault.jpg";
 
