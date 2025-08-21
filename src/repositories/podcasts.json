@@ -1,0 +1,28 @@
+[
+  {
+    "podcastName": "inteligência ltda",
+    "episode": "bibi bailas 451",
+    "link": "https://www.youtube.com/watch?v=8aYmcJMwMYo",
+    "categories": [
+      "educational",
+      "interview",
+      "science"
+    ],
+    "videoId": "8aYmcJMwMYo",
+    "cover": "https://i.ytimg.com/vi/8aYmcJMwMYo/maxresdefault.jpg",
+    "stoppedAt": "32:15"
+  },
+  {
+    "podcastName": "amiga, faz parte",
+    "episode": "ana beatriz barbosa 37",
+    "link": "https://www.youtube.com/watch?v=aJkc6WwHnZI",
+    "categories": [
+      "health",
+      "interview",
+      "psychology"
+    ],
+    "videoId": "aJkc6WwHnZI",
+    "cover": "https://i.ytimg.com/vi/aJkc6WwHnZI/maxresdefault.jpg",
+    "stoppedAt": "50:00"
+  }
+]
