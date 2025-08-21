@@ -6,7 +6,7 @@ import { PodcastModelResponse, PodcastModel } from '../models/podcast-model';
 const JSONPath : string = path.join(__dirname, 'podcasts.json');
 
 
-console.log('Caminho para banco de dados JSON: ', JSONPath);
+console.log('JSON Database Path: ', JSONPath);
 
 // Função para buscar o banco de dados
 async function getDatabase() : Promise<PodcastModelResponse[]> {
