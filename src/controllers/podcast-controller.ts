@@ -6,6 +6,7 @@ import { deletePodcastService } from "../services/delete-podcast-service";
 import { insertPodcastService } from "../services/insert-podcast-service";
 import { patchEpisodesService } from "../services/patch-episodes-service";
 import { filterEpisodesService } from "../services/filter-episodes-service";
+import { queryParams } from "../routes/routes";
 
 // 1- Importando as classes de Request e Response
 // 2- Importando os modelos e serviços necessários
@@ -35,7 +36,7 @@ export const getFilterEpisodes = async (
 ) => {
 
   // Chama a função usando a url da requisição como parâmetro
-  const content: PodcastTransferModel = await filterEpisodesService(req.url);
+  const content: PodcastTransferModel = await filterEpisodesService(params.get(queryParams.podcastName)?.toString());
 
   res.writeHead(content.statusCode, defaultHeaders);
   res.write(JSON.stringify(content.body));
