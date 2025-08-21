@@ -30,10 +30,21 @@ export const formatLink = async (link : string) : Promise<string> => {
     return linkFormatted;
 }
 
-export const getVideoId = async (link: string) : Promise<string> => {
-    const videoIdFormatted : string = link.split("?v=")[1];
-
+export const getVideoIdFromPath = async (url: string) : Promise<string> => {
+    const videoIdFormatted : string = url.split("/")[4];
     return videoIdFormatted;
+}
+
+export const getVideoIdFromLink = async (url: string) : Promise<string> => {
+    const videoIdFormatted : string = url.split("?v=")[1];
+    console.log(videoIdFormatted);
+    return videoIdFormatted;
+}
+
+export const getPodcastName = async (link: string) : Promise<string> => {
+    const podcastNameFormatted : string = link.split("?podcastName=")[1];
+
+    return podcastNameFormatted;
 }
 
 export const getCover = async (videoId : string) : Promise<string> => {
