@@ -30,7 +30,8 @@ export const getPodcasts = async (
 
 export const getFilterEpisodes = async (
   req: IncomingMessage,
-  res: ServerResponse
+  res: ServerResponse,
+  params: URLSearchParams
 ) => {
 
   // Chama a função usando a url da requisição como parâmetro
@@ -46,21 +47,14 @@ export const deletePodcastEpisode = async (
     req: IncomingMessage,
     res: ServerResponse
 ) => {
-    // adicionar evento que leia entrada de dados no corpo da requisição
-    let body = '';
-    req.on('data', (chunk) => {
-        body += chunk;
-    });
-
-    req.on('end', async () => {
-        const content: PodcastTransferModel = await deletePodcastService(JSON.parse(body));
+    const content: PodcastTransferModel = await deletePodcastService(req.url);
 
     res.writeHead(content.statusCode, defaultHeaders);
     res.write(JSON.stringify(content.body));
 
     res.end();
-    });
 };
+
 
 export const insertPodcastEpisode = async (
     req: IncomingMessage,
@@ -95,7 +89,7 @@ export const patchPodcastEpisode = async (
     });
 
     req.on('end', async () => {
-        const content: PodcastTransferModel = await patchEpisodesService(JSON.parse(body));
+        const content: PodcastTransferModel = await patchEpisodesService(req.url, JSON.parse(body));
 
         res.writeHead(content.statusCode, defaultHeaders);
         res.write(JSON.stringify(content.body));
