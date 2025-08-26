@@ -10,7 +10,6 @@ export const app = async (request : http.IncomingMessage, response : http.Server
 
     const myUrl = new URL(`http://localhost:${port}${request.url}`);
     const params = new URLSearchParams(myUrl.searchParams);
-    console.log(myUrl.pathname);
     
     // Fazer verificações de acordo com o tipo de método e pela url
     if (request.method === httpMethods.GET && myUrl.pathname === Routes.PodcastV1) {
