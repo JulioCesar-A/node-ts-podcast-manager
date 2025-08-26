@@ -3,7 +3,7 @@ import * as path from 'node:path';
 import { PodcastModelResponse, PodcastModel } from '../models/podcast-model';
 
 // Caminho para o banco de dados .json
-const JSONPath : string = path.join(__dirname, 'podcasts.json');
+const JSONPath : string = path.join(__dirname, '..', 'data', 'podcasts.json');
 
 
 console.log('JSON Database Path: ', JSONPath);
