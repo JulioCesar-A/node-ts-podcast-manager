@@ -301,3 +301,4 @@ Veja o arquivo [LICENSE](LICENSE) para detalhes.
 ## 🧪 Contribuições
 
 Sinta-se à vontade para abrir uma _issue_ ou _pull request_.  
+Ideias: adicionar paginação, busca por categoria, validação de link do YouTube.
